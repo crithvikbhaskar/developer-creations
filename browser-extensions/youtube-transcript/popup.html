@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraTube AI</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="glass-container">
+    <header>
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="24" rx="6" fill="url(#redGrad)"/>
+          <path d="M10 8.5L16 12L10 15.5V8.5Z" fill="white"/>
+          <defs>
+            <linearGradient id="redGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ff007f"/>
+              <stop offset="1" stop-color="#ff3b30"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <h1>Aura<span>Tube AI</span></h1>
+      </div>
+      <button id="settingsBtn" title="API Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      </button>
+    </header>
+
+    <!-- Settings Pane -->
+    <div id="settingsPane" class="settings-pane hidden">
+      <h3>Gemini API Config</h3>
+      <div class="input-group">
+        <label for="apiKey">API Key</label>
+        <input type="password" id="apiKey" placeholder="AIzaSy...">
+      </div>
+      <button id="saveSettingsBtn" class="btn btn-primary btn-sm">Save Config</button>
+    </div>
+
+    <!-- Main Workspace -->
+    <main>
+      <!-- Non-YouTube Active View -->
+      <div id="wrongUrlState" class="state-view">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/><path d="m6 12 4-4v8L6 12Z"/></svg>
+        <h3>No YouTube Video Detected</h3>
+        <p>Please open a YouTube video watch page to start extracting transcripts.</p>
+        <a href="https://www.youtube.com" target="_blank" class="link-btn">Go to YouTube</a>
+      </div>
+
+      <!-- YouTube Active View -->
+      <div id="activeVideoState" class="hidden flex-col">
+        <div class="video-info">
+          <span class="badge-accent">YouTube Active</span>
+          <h2 id="videoTitle">Video Title Loading...</h2>
+        </div>
+
+        <div class="actions-panel">
+          <button id="summarizeBtn" class="btn btn-primary">
+            <span>AI Summarize</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </button>
+          <button id="viewTranscriptBtn" class="btn btn-secondary">
+            <span>Raw Transcript</span>
+          </button>
+        </div>
+
+        <!-- Result Board -->
+        <div class="result-container">
+          <!-- Idle -->
+          <div id="idleState" class="state-view">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <p>Click "AI Summarize" or "Raw Transcript" to process this video.</p>
+          </div>
+
+          <!-- Loading -->
+          <div id="loadingState" class="state-view hidden">
+            <div class="spinner"></div>
+            <p id="loadingMessage">Fetching transcripts...</p>
+          </div>
+
+          <!-- Error -->
+          <div id="errorState" class="state-view hidden">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <p id="errorText">Error parsing transcript tracks.</p>
+          </div>
+
+          <!-- Summary Output -->
+          <div id="summaryState" class="state-view hidden output-view">
+            <div class="output-header">
+              <h4>AI Analysis</h4>
+              <button id="copySummaryBtn" class="btn-icon" title="Copy to clipboard">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+            <div id="summaryContent" class="scroll-content"></div>
+          </div>
+
+          <!-- Transcript Output -->
+          <div id="transcriptState" class="state-view hidden output-view">
+            <div class="output-header">
+              <h4>Raw Transcript</h4>
+              <button id="copyTranscriptBtn" class="btn-icon" title="Copy to clipboard">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+            <div id="transcriptContent" class="scroll-content transcript-list"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
