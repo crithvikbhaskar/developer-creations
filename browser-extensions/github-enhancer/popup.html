@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraGit Enhancer</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="glass-container">
+    <header>
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="24" height="24" rx="6" fill="url(#greenGrad)"/>
+          <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.167 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.164 22 16.418 22 12c0-5.523-4.477-10-10-10z" fill="white"/>
+          <defs>
+            <linearGradient id="greenGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#34d399"/>
+              <stop offset="1" stop-color="#059669"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <h1>Aura<span>Git</span></h1>
+      </div>
+      <span class="badge">V1.0</span>
+    </header>
+
+    <main>
+      <div class="control-panel">
+        <h3>Theme Presets</h3>
+        <p class="description">Select a theme override to apply on all GitHub profile views.</p>
+        
+        <div class="theme-grid">
+          <button class="theme-btn active" data-theme="default">
+            <span class="dot" style="background:#0d1117"></span>
+            Default
+          </button>
+          <button class="theme-btn" data-theme="cyberpunk">
+            <span class="dot" style="background:#f0e6ff"></span>
+            Cyberpunk
+          </button>
+          <button class="theme-btn" data-theme="neon">
+            <span class="dot" style="background:#091a0c"></span>
+            Acid Neon
+          </button>
+          <button class="theme-btn" data-theme="emerald">
+            <span class="dot" style="background:#064e3b"></span>
+            Emerald
+          </button>
+          <button class="theme-btn" data-theme="dracula">
+            <span class="dot" style="background:#282a36"></span>
+            Dracula
+          </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3>In-Page Enhancements</h3>
+        <div class="toggle-group">
+          <label class="toggle-container">
+            <span class="label-text">Enable Floating Sidebar Hub</span>
+            <input type="checkbox" id="enableSidebar" checked>
+            <span class="checkmark"></span>
+          </label>
+        </div>
+
+        <div class="info-card">
+          <p><strong>💡 How to use:</strong> Open any GitHub user profile page (e.g. <code>github.com/torvalds</code>) to see the floating enhancement panel injected directly on the page!</p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
