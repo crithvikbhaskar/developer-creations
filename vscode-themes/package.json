@@ -1,0 +1,37 @@
+{
+  "name": "aura-themes-pack",
+  "displayName": "Aura Themes Pack",
+  "description": "Premium theme pack featuring four stunning, highly aesthetic dark themes: Night Empire, Dragon Blood, Cyber Monarch, and Neon Samurai.",
+  "version": "1.0.0",
+  "publisher": "AuraSuite",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Aura Night Empire",
+        "uiTheme": "vs-dark",
+        "path": "./themes/night-empire-color-theme.json"
+      },
+      {
+        "label": "Aura Dragon Blood",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dragon-blood-color-theme.json"
+      },
+      {
+        "label": "Aura Cyber Monarch",
+        "uiTheme": "vs-dark",
+        "path": "./themes/cyber-monarch-color-theme.json"
+      },
+      {
+        "label": "Aura Neon Samurai",
+        "uiTheme": "vs-dark",
+        "path": "./themes/neon-samurai-color-theme.json"
+      }
+    ]
+  }
+}
