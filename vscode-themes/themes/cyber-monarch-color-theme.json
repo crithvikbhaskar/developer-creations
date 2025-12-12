@@ -1,0 +1,84 @@
+{
+  "name": "Aura Cyber Monarch",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#0c0617",
+    "editor.foreground": "#e8e1f5",
+    "activityBar.background": "#06030c",
+    "activityBar.foreground": "#ff007f",
+    "activityBar.inactiveForeground": "#4f3b6c",
+    "sideBar.background": "#080410",
+    "sideBar.border": "#170a2b",
+    "sideBarTitle.foreground": "#ff007f",
+    "editorGroupHeader.tabsBackground": "#06030c",
+    "tab.activeBackground": "#0c0617",
+    "tab.activeForeground": "#ff007f",
+    "tab.inactiveBackground": "#06030c",
+    "tab.inactiveForeground": "#4f3b6c",
+    "tab.border": "#170a2b",
+    "statusBar.background": "#06030c",
+    "statusBar.foreground": "#ff007f",
+    "statusBar.border": "#170a2b",
+    "editorLineHighlight.background": "#170a2b",
+    "editorLineHighlight.border": "#281048",
+    "editor.selectionBackground": "#3c003c",
+    "editorCursor.foreground": "#ff007f",
+    "terminal.background": "#06030c",
+    "terminal.foreground": "#e8e1f5",
+    "gitDecoration.addedResourceForeground": "#00ffff",
+    "gitDecoration.modifiedResourceForeground": "#ff007f",
+    "gitDecoration.deletedResourceForeground": "#ef4444"
+  },
+  "tokenColors": [
+    {
+      "scope": ["comment", "punctuation.definition.comment"],
+      "settings": {
+        "foreground": "#6a518f",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": ["string", "punctuation.definition.string"],
+      "settings": {
+        "foreground": "#00ffff"
+      }
+    },
+    {
+      "scope": ["constant.numeric", "keyword.other.unit"],
+      "settings": {
+        "foreground": "#ff007f"
+      }
+    },
+    {
+      "scope": ["keyword", "storage.type", "storage.modifier"],
+      "settings": {
+        "foreground": "#ff007f",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": ["entity.name.function", "support.function"],
+      "settings": {
+        "foreground": "#b5179e"
+      }
+    },
+    {
+      "scope": ["variable", "meta.definition.variable.name", "support.variable"],
+      "settings": {
+        "foreground": "#e8e1f5"
+      }
+    },
+    {
+      "scope": ["entity.name.type", "entity.name.class", "support.class"],
+      "settings": {
+        "foreground": "#00ffff"
+      }
+    },
+    {
+      "scope": ["entity.other.attribute-name"],
+      "settings": {
+        "foreground": "#b5179e"
+      }
+    }
+  ]
+}

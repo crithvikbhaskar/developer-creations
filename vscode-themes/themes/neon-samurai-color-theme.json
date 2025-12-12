@@ -1,0 +1,84 @@
+{
+  "name": "Aura Neon Samurai",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#0f141c",
+    "editor.foreground": "#e0e6ed",
+    "activityBar.background": "#090c11",
+    "activityBar.foreground": "#ff758f",
+    "activityBar.inactiveForeground": "#3c4d5f",
+    "sideBar.background": "#0c0f16",
+    "sideBar.border": "#171c26",
+    "sideBarTitle.foreground": "#ff758f",
+    "editorGroupHeader.tabsBackground": "#090c11",
+    "tab.activeBackground": "#0f141c",
+    "tab.activeForeground": "#ff758f",
+    "tab.inactiveBackground": "#090c11",
+    "tab.inactiveForeground": "#3c4d5f",
+    "tab.border": "#171c26",
+    "statusBar.background": "#090c11",
+    "statusBar.foreground": "#ff758f",
+    "statusBar.border": "#171c26",
+    "editorLineHighlight.background": "#171c26",
+    "editorLineHighlight.border": "#242c3b",
+    "editor.selectionBackground": "#1e3c3c",
+    "editorCursor.foreground": "#ff758f",
+    "terminal.background": "#090c11",
+    "terminal.foreground": "#e0e6ed",
+    "gitDecoration.addedResourceForeground": "#39ff14",
+    "gitDecoration.modifiedResourceForeground": "#ff758f",
+    "gitDecoration.deletedResourceForeground": "#ef4444"
+  },
+  "tokenColors": [
+    {
+      "scope": ["comment", "punctuation.definition.comment"],
+      "settings": {
+        "foreground": "#5c6f84",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": ["string", "punctuation.definition.string"],
+      "settings": {
+        "foreground": "#39ff14"
+      }
+    },
+    {
+      "scope": ["constant.numeric", "keyword.other.unit"],
+      "settings": {
+        "foreground": "#ff758f"
+      }
+    },
+    {
+      "scope": ["keyword", "storage.type", "storage.modifier"],
+      "settings": {
+        "foreground": "#ff758f",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": ["entity.name.function", "support.function"],
+      "settings": {
+        "foreground": "#70e000"
+      }
+    },
+    {
+      "scope": ["variable", "meta.definition.variable.name", "support.variable"],
+      "settings": {
+        "foreground": "#e0e6ed"
+      }
+    },
+    {
+      "scope": ["entity.name.type", "entity.name.class", "support.class"],
+      "settings": {
+        "foreground": "#39ff14"
+      }
+    },
+    {
+      "scope": ["entity.other.attribute-name"],
+      "settings": {
+        "foreground": "#70e000"
+      }
+    }
+  ]
+}
